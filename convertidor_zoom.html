@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Embed Zoom</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background-color: #2d2d2d;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 600px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #4a9eff;
+        text-align: center;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #aaa;
+      }
+
+      .input-group {
+        margin-bottom: 1.5rem;
+      }
+
+      textarea,
+      input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        background-color: #1e1e1e;
+        border: 1px solid #444;
+        border-radius: 6px;
+        color: #fff;
+        box-sizing: border-box;
+        font-family: monospace;
+        font-size: 14px;
+      }
+      textarea:focus,
+      input:focus {
+        outline: none;
+        border-color: #4a9eff;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #4a9eff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background-color: #3b82f6;
+      }
+
+      .output-area {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #444;
+      }
+
+      #preview {
+        margin-top: 15px;
+        padding: 10px;
+        background: #fff; /* Fondo blanco para ver el resultado real */
+        border-radius: 6px;
+        min-height: 100px;
+        color: #000;
+      }
+
+      .copy-btn {
+        background-color: #28a745;
+        margin-top: 10px;
+      }
+      .copy-btn:hover {
+        background-color: #218838;
+      }
+
+      .status {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 0.9em;
+        height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Conversor Embed Zoom</h2>
+
+      <div class="input-group">
+        <label>1. Pega el Código Embed de Zoom (iframe) o el Link:</label>
+        <textarea
+          id="inputCode"
+          rows="3"
+          placeholder='<div style="..."><iframe src="https://zoom.us/clips/embed/..." ...'
+        ></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>2. Pega el Link de la Imagen (GIF/JPG):</label>
+        <input
+          type="text"
+          id="inputImage"
+          placeholder="https://us04file.zoom.us/public/file/..."
+        />
+        <small style="color: #888; display: block; margin-top: 5px"
+          >*Zoom encripta las imágenes, por lo que debes copiar la dirección de
+          la imagen manualmente.</small
+        >
+      </div>
+
+      <button onclick="generarCodigo()">Generar Código</button>
+
+      <div class="output-area" id="outputSection" style="display: none">
+        <label>Código Resultante:</label>
+        <textarea id="outputCode" rows="5" readonly></textarea>
+
+        <button class="copy-btn" onclick="copiarCodigo()">
+          Copiar al Portapapeles
+        </button>
+        <div id="statusMsg" class="status"></div>
+
+        <label style="margin-top: 15px">Vista Previa:</label>
+        <div id="preview"></div>
+      </div>
+    </div>
+
+    <script>
+      function generarCodigo() {
+        const inputRaw = document.getElementById("inputCode").value;
+        const imgUrl = document.getElementById("inputImage").value.trim();
+        const statusMsg = document.getElementById("statusMsg");
+
+        // Expresión regular para encontrar el ID del clip
+        // Busca patrones como /embed/ID o /share/ID
+        const regex = /clips\/(?:embed|share)\/([a-zA-Z0-9_-]+)/;
+        const match = inputRaw.match(regex);
+
+        if (!match) {
+          alert(
+            "No se pudo detectar un ID de Zoom válido en el texto ingresado."
+          );
+          return;
+        }
+
+        const zoomId = match[1];
+        // Construimos el link de compartir basado en el ID encontrado
+        const shareLink = `https://zoom.us/clips/share/${zoomId}`;
+
+        // Usamos una imagen por defecto si el usuario no pone nada, para que no se rompa
+        const finalImg = imgUrl ? imgUrl : "LINK_DE_IMAGEN_AQUI";
+
+        // Armamos el HTML exacto que pediste
+        const codigoFinal = `<div><a href="${shareLink}"><p></p></a><img style="max-width: 300px; border-radius: 10px;" src="${finalImg}" /></a></div>`;
+
+        // Mostrar resultados
+        document.getElementById("outputCode").value = codigoFinal;
+        document.getElementById("preview").innerHTML = codigoFinal;
+        document.getElementById("outputSection").style.display = "block";
+        statusMsg.textContent = "";
+
+        if (!imgUrl) {
+          alert(
+            "¡Ojo! No pusiste el link de la imagen. El código se generó pero falta la foto."
+          );
+        }
+      }
+
+      function copiarCodigo() {
+        const copyText = document.getElementById("outputCode");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); // Para móviles
+        navigator.clipboard.writeText(copyText.value).then(() => {
+          const status = document.getElementById("statusMsg");
+          status.textContent = "¡Copiado exitosamente!";
+          status.style.color = "#4a9eff";
+          setTimeout(() => (status.textContent = ""), 3000);
+        });
+      }
+    </script>
+  </body>
+</html>

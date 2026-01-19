@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFULL TRADER | Diagrama de Partners</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ========== VARIABLES CSS ========== */
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: rgba(15, 15, 25, 0.92);
+      --bg-input: rgba(255, 255, 255, 0.06);
+      --primary: #00e396;
+      --secondary: #008ffb;
+      --accent: #775dd0;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --gradient-main: linear-gradient(135deg, #00e396 0%, #008ffb 100%);
+      --glow: 0 0 30px rgba(0, 227, 150, 0.4);
+      --line-color: rgba(0, 227, 150, 0.5);
+      --shadow-primary: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] {
+      --bg-dark: #f5f7fa;
+      --bg-card: rgba(255, 255, 255, 0.98);
+      --bg-input: rgba(0, 0, 0, 0.04);
+      --primary: #00b872;
+      --secondary: #0066cc;
+      --accent: #6b46c1;
+      --text-main: #1a202c;
+      --text-muted: #64748b;
+      --glass-border: rgba(0, 0, 0, 0.1);
+      --gradient-main: linear-gradient(135deg, #00b872 0%, #0066cc 100%);
+      --glow: 0 0 25px rgba(0, 184, 114, 0.25);
+      --line-color: rgba(0, 184, 114, 0.6);
+      --shadow-primary: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #0d0d15 100%);
+      color: var(--text-main);
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: var(--bg-card);
+      backdrop-filter: blur(30px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .header h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.75rem;
+      background: var(--gradient-main);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 250px;
+      height: 250px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-main);
+      color: white;
+      box-shadow: var(--glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 227, 150, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-main);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(0, 227, 150, 0.08);
+    }
+
+    .theme-toggle {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--glass-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      background: rgba(0, 227, 150, 0.1);
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    /* ========== SEARCH BAR ========== */
+    .search-container {
+      background: var(--bg-card);
+      backdrop-filter: blur(30px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 1.25rem 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 0.9rem 1.3rem;
+      background: var(--bg-input);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 14px;
+      color: var(--text-main);
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 500;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0, 227, 150, 0.15);
+      background: rgba(0, 227, 150, 0.03);
+    }
+
+    .search-box::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    .zoom-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .zoom-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(0, 227, 150, 0.1);
+      transform: scale(1.1);
+    }
+
+    .zoom-btn:active {
+      transform: scale(0.95);
+    }
+
+    .zoom-level {
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 700;
+      min-width: 80px;
+      justify-content: center;
+    }
+
+    /* ========== DIAGRAM CONTAINER ========== */
+    .diagram-wrapper {
+      flex: 1;
+      background: var(--bg-card);
+      backdrop-filter: blur(30px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .diagram-container {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+    }
+
+    .diagram-container:active {
+      cursor: grabbing;
+    }
+
+    .diagram-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      transition: transform 0.1s ease-out;
+    }
+
+    #svgCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    /* ========== NODES ========== */
+    .node {
+      position: absolute;
+      background: var(--bg-card);
+      border: 2px solid var(--secondary);
+      border-radius: 18px;
+      padding: 1.5rem;
+      min-width: 240px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10;
+      cursor: pointer;
+      backdrop-filter: blur(20px);
+    }
+
+    .node::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+          transparent,
+          var(--secondary),
+          transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .node:hover {
+      transform: scale(1.08) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 227, 150, 0.5);
+      border-color: var(--primary);
+      z-index: 100;
+    }
+
+    .node:hover::before {
+      opacity: 1;
+    }
+
+    .node.partner {
+      border-color: var(--secondary);
+      background: linear-gradient(135deg,
+          rgba(0, 143, 251, 0.15) 0%,
+          var(--bg-card) 100%);
+    }
+
+    .node.referral {
+      border-color: var(--primary);
+      background: linear-gradient(135deg,
+          rgba(0, 227, 150, 0.15) 0%,
+          var(--bg-card) 100%);
+      min-width: 220px;
+    }
+
+    .node.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 40px rgba(119, 93, 208, 0.7);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 40px rgba(119, 93, 208, 0.7);
+        transform: scale(1);
+      }
+
+      50% {
+        box-shadow: 0 0 60px rgba(119, 93, 208, 1);
+        transform: scale(1.05);
+      }
+    }
+
+    .node-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .node-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .node-email {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .node-badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-partner {
+      background: linear-gradient(135deg,
+          rgba(0, 143, 251, 0.25) 0%,
+          rgba(0, 143, 251, 0.15) 100%);
+      color: var(--secondary);
+      border: 1.5px solid var(--secondary);
+      box-shadow: 0 4px 10px rgba(0, 143, 251, 0.2);
+    }
+
+    .badge-alumno {
+      background: linear-gradient(135deg,
+          rgba(0, 227, 150, 0.25) 0%,
+          rgba(0, 227, 150, 0.15) 100%);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 4px 10px rgba(0, 227, 150, 0.2);
+    }
+
+    .badge-user {
+      background: linear-gradient(135deg,
+          rgba(119, 93, 208, 0.25) 0%,
+          rgba(119, 93, 208, 0.15) 100%);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(119, 93, 208, 0.2);
+    }
+
+    /* ========== EMPTY STATE ========== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-muted);
+      gap: 1.5rem;
+    }
+
+    .empty-icon {
+      font-size: 5rem;
+      opacity: 0.4;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .empty-state p {
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    /* ========== STATS OVERLAY ========== */
+    .stats-overlay {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(30px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      z-index: 1000;
+      min-width: 220px;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: var(--gradient-main);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .controls {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .search-container {
+        flex-direction: column;
+      }
+
+      .zoom-controls {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stats-overlay {
+        top: auto;
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🔗 Diagrama de Partners y Referidos</h1>
+      <div class="controls">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+          🌙
+        </button>
+        <button class="btn btn-secondary" onclick="resetView()">
+          🔄 Resetear Vista
+        </button>
+        <button class="btn btn-primary" onclick="centerDiagram()">
+          📍 Centrar
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" class="search-box" id="searchInput" placeholder="🔍 Buscar por nombre o email..."
+        oninput="searchNodes()" />
+
+      <div class="zoom-controls">
+        <button class="zoom-btn" onclick="zoomOut()" title="Alejar">−</button>
+        <span class="zoom-level" id="zoomLevel">100%</span>
+        <button class="zoom-btn" onclick="zoomIn()" title="Acercar">+</button>
+      </div>
+    </div>
+
+    <!-- Diagram -->
+    <div class="diagram-wrapper">
+      <div class="diagram-container" id="diagramContainer">
+        <svg id="svgCanvas"></svg>
+        <div class="diagram-canvas" id="diagramCanvas">
+          <!-- Los nodos se generarán aquí -->
+        </div>
+      </div>
+
+      <!-- Stats Overlay -->
+      <div class="stats-overlay" id="statsOverlay">
+        <div class="stat-item">
+          <span class="stat-label">Partners</span>
+          <span class="stat-value" id="statPartners">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Referidos</span>
+          <span class="stat-value" id="statReferrals">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Alumnos</span>
+          <span class="stat-value" id="statAlumnos">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== VARIABLES GLOBALES ==========
+    let appData = { users: [] };
+    let zoomLevel = 1;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+    let translateX = 0;
+    let translateY = 0;
+    let nodes = [];
+
+    // ========== CARGAR DATOS ==========
+    function loadData() {
+      const saved = localStorage.getItem("afullTraderData");
+      console.log(
+        "[v0] Diagrama - Datos en localStorage:",
+        saved ? "Encontrados" : "No encontrados"
+      );
+      if (saved) {
+        try {
+          appData = JSON.parse(saved);
+          console.log(
+            "[v0] Diagrama - Total usuarios cargados:",
+            appData.users.length
+          );
+          console.log(
+            "[v0] Diagrama - Usuarios:",
+            appData.users.map((u) => ({
+              name: u.name,
+              id: u.id,
+              role: u.role,
+              isPartner: u.isPartner,
+              referredBy: u.referredBy,
+            }))
+          );
+        } catch (error) {
+          console.error("Error al cargar datos:", error);
+          appData = { users: [] };
+        }
+      } else {
+        appData = { users: [] };
+      }
+    }
+
+    // ========== TEMA ==========
+    function toggleTheme() {
+      const currentTheme = localStorage.getItem("afullTraderTheme") || "dark";
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+      if (newTheme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.querySelector(".theme-toggle").textContent = "☀️";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        document.querySelector(".theme-toggle").textContent = "🌙";
+      }
+
+      localStorage.setItem("afullTraderTheme", newTheme);
+      drawConnections();
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem("afullTraderTheme") || "dark";
+      if (savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.querySelector(".theme-toggle").textContent = "☀️";
+      }
+    }
+
+    // ========== ZOOM ==========
+    function zoomIn() {
+      if (zoomLevel < 2) {
+        zoomLevel += 0.1;
+        updateZoom();
+      }
+    }
+
+    function zoomOut() {
+      if (zoomLevel > 0.5) {
+        zoomLevel -= 0.1;
+        updateZoom();
+      }
+    }
+
+    function updateZoom() {
+      const canvas = document.getElementById("diagramCanvas");
+      const svg = document.getElementById("svgCanvas");
+
+      // Aplicar transformación al canvas
+      canvas.style.transform = `translate(${translateX}px, ${translateY}px) scale(${zoomLevel})`;
+
+      // El SVG no se escala, solo redibujar las líneas con las nuevas coordenadas
+      document.getElementById("zoomLevel").textContent =
+        Math.round(zoomLevel * 100) + "%";
+
+      // Redibujar conexiones con el nuevo zoom
+      drawConnections();
+    }
+
+    // ========== PANNING ==========
+    function setupPanning() {
+      const container = document.getElementById("diagramContainer");
+
+      container.addEventListener("mousedown", (e) => {
+        if (e.target === container || e.target.closest("#svgCanvas")) {
+          isPanning = true;
+          startX = e.clientX - translateX;
+          startY = e.clientY - translateY;
+        }
+      });
+
+      container.addEventListener("mousemove", (e) => {
+        if (isPanning) {
+          translateX = e.clientX - startX;
+          translateY = e.clientY - startY;
+          updateZoom();
+        }
+      });
+
+      container.addEventListener("mouseup", () => {
+        isPanning = false;
+      });
+
+      container.addEventListener("mouseleave", () => {
+        isPanning = false;
+      });
+
+      // Touch events for mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      container.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          isPanning = true;
+          touchStartX = e.touches[0].clientX - translateX;
+          touchStartY = e.touches[0].clientY - translateY;
+        }
+      });
+
+      container.addEventListener("touchmove", (e) => {
+        if (isPanning && e.touches.length === 1) {
+          e.preventDefault();
+          translateX = e.touches[0].clientX - touchStartX;
+          translateY = e.touches[0].clientY - touchStartY;
+          updateZoom();
+        }
+      });
+
+      container.addEventListener("touchend", () => {
+        isPanning = false;
+      });
+    }
+
+    // ========== GENERAR DIAGRAMA ==========
+    function generateDiagram() {
+      const canvas = document.getElementById("diagramCanvas");
+      canvas.innerHTML = "";
+      nodes = [];
+
+      const partners = appData.users.filter(
+        (u) => u.role === "PARTNER" || u.isPartner === true
+      );
+
+      console.log("[v0] Diagrama - Partners encontrados:", partners.length);
+      console.log(
+        "[v0] Diagrama - Partners:",
+        partners.map((p) => ({
+          name: p.name,
+          id: p.id,
+          role: p.role,
+          isPartner: p.isPartner,
+        }))
+      );
+
+      if (partners.length === 0) {
+        canvas.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🤝</div>
+                        <h3>No hay partners registrados</h3>
+                        <p>Los partners aparecerán aquí cuando sean agregados</p>
+                    </div>
+                `;
+        return;
+      }
+
+      const containerWidth = Math.max(
+        document.getElementById("diagramContainer").clientWidth,
+        2000
+      );
+      const horizontalSpacing = 300;
+      const verticalSpacing = 200;
+      const nodeWidth = 220;
+      const nodeHeight = 120;
+
+      let yOffset = 100;
+
+      partners.forEach((partner, partnerIndex) => {
+        const referrals = appData.users.filter(
+          (u) => u.referredBy === partner.id
+        );
+
+        console.log(
+          `[v0] Diagrama - Partner "${partner.name}" (ID: ${partner.id}) tiene ${referrals.length} referidos`
+        );
+        if (referrals.length > 0) {
+          console.log(
+            `[v0] Diagrama - Referidos de ${partner.name}:`,
+            referrals.map((r) => ({
+              name: r.name,
+              id: r.id,
+              referredBy: r.referredBy,
+            }))
+          );
+        }
+
+        // Calcular ancho total necesario para los referidos
+        const referralsCount = Math.max(referrals.length, 1);
+        const totalReferralsWidth = referralsCount * horizontalSpacing;
+
+        // Centrar el partner sobre sus referidos
+        const partnerX = (totalReferralsWidth - nodeWidth) / 2;
+        const partnerY = yOffset;
+
+        // Crear nodo partner
+        const partnerNode = createNode(
+          partner,
+          partnerX,
+          partnerY,
+          "partner"
+        );
+        canvas.appendChild(partnerNode);
+
+        // Calcular centro del nodo partner para las conexiones
+        const partnerCenterX = partnerX + nodeWidth / 2;
+        const partnerBottomY = partnerY + nodeHeight;
+
+        nodes.push({
+          element: partnerNode,
+          data: partner,
+          x: partnerX,
+          y: partnerY,
+          centerX: partnerCenterX,
+          centerY: partnerY + nodeHeight / 2,
+          bottomY: partnerBottomY,
+          width: nodeWidth,
+          height: nodeHeight,
+          type: "partner",
+        });
+
+        // Crear nodos de referidos en línea horizontal
+        if (referrals.length > 0) {
+          referrals.forEach((referral, refIndex) => {
+            const refX = refIndex * horizontalSpacing;
+            const refY = partnerY + verticalSpacing;
+
+            const refNode = createNode(referral, refX, refY, "referral");
+            canvas.appendChild(refNode);
+
+            // Calcular centro del nodo referido para las conexiones
+            const refCenterX = refX + nodeWidth / 2;
+            const refTopY = refY;
+
+            nodes.push({
+              element: refNode,
+              data: referral,
+              x: refX,
+              y: refY,
+              centerX: refCenterX,
+              centerY: refY + nodeHeight / 2,
+              topY: refTopY,
+              width: nodeWidth,
+              height: nodeHeight,
+              type: "referral",
+              // Conexiones
+              parentCenterX: partnerCenterX,
+              parentBottomY: partnerBottomY,
+            });
+          });
+        }
+
+        yOffset += verticalSpacing * 2 + nodeHeight + 50;
+      });
+
+      drawConnections();
+      updateStats();
+    }
+
+    function createNode(user, x, y, type) {
+      const node = document.createElement("div");
+      node.className = `node ${type}`;
+      node.style.left = x + "px";
+      node.style.top = y + "px";
+      node.dataset.userId = user.id;
+      node.dataset.name = user.name.toLowerCase();
+      node.dataset.email = user.email.toLowerCase();
+
+      const badge =
+        type === "partner"
+          ? '<span class="node-badge badge-partner">PARTNER</span>'
+          : user.role === "ALUMNO"
+            ? '<span class="node-badge badge-alumno">ALUMNO</span>'
+            : '<span class="node-badge badge-user">USER</span>';
+
+      node.innerHTML = `
+                <div class="node-content">
+                    <div class="node-name">${user.name}</div>
+                    <div class="node-email">${user.email}</div>
+                    ${badge}
+                </div>
+            `;
+
+      return node;
+    }
+
+    // ========== DIBUJAR CONEXIONES ==========
+    function drawConnections() {
+      const svg = document.getElementById("svgCanvas");
+      const container = document.getElementById("diagramContainer");
+
+      // Calcular dimensiones necesarias del SVG
+      let maxX = 0;
+      let maxY = 0;
+
+      nodes.forEach((node) => {
+        const nodeMaxX = (node.x + node.width + translateX) * zoomLevel;
+        const nodeMaxY = (node.y + node.height + translateY) * zoomLevel;
+        if (nodeMaxX > maxX) maxX = nodeMaxX;
+        if (nodeMaxY > maxY) maxY = nodeMaxY;
+      });
+
+      // Ajustar tamaño del SVG para cubrir todo el canvas con margen
+      svg.setAttribute("width", Math.max(container.clientWidth, maxX + 1000));
+      svg.setAttribute(
+        "height",
+        Math.max(container.clientHeight, maxY + 1000)
+      );
+
+      svg.innerHTML = "";
+
+      // Agrupar referidos por partner para crear línea principal
+      const partnerGroups = {};
+
+      nodes.forEach((node) => {
+        if (node.type === "referral" && node.parentCenterX !== undefined) {
+          const parentKey = `${node.parentCenterX}_${node.parentBottomY}`;
+          if (!partnerGroups[parentKey]) {
+            partnerGroups[parentKey] = {
+              parentX: node.parentCenterX,
+              parentY: node.parentBottomY,
+              children: [],
+            };
+          }
+          partnerGroups[parentKey].children.push(node);
+        }
+      });
+
+      // Dibujar conexiones tipo sinóptico para cada grupo
+      Object.values(partnerGroups).forEach((group) => {
+        if (group.children.length === 0) return;
+
+        const parentX = (group.parentX + translateX) * zoomLevel;
+        const parentY = (group.parentY + translateY) * zoomLevel;
+
+        // Calcular punto medio vertical
+        const firstChild = group.children[0];
+        const childY = (firstChild.topY + translateY) * zoomLevel;
+        const midY = parentY + (childY - parentY) / 2;
+
+        // Línea vertical principal desde el parent
+        const mainLine = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "line"
+        );
+        mainLine.setAttribute("x1", parentX);
+        mainLine.setAttribute("y1", parentY);
+        mainLine.setAttribute("x2", parentX);
+        mainLine.setAttribute("y2", midY);
+        mainLine.setAttribute(
+          "stroke",
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--line-color")
+            .trim()
+        );
+        mainLine.setAttribute("stroke-width", "3");
+        mainLine.setAttribute("stroke-linecap", "round");
+        svg.appendChild(mainLine);
+
+        // Encontrar el rango de X de los hijos
+        let minChildX = Infinity;
+        let maxChildX = -Infinity;
+
+        group.children.forEach((child) => {
+          const childX = (child.centerX + translateX) * zoomLevel;
+          if (childX < minChildX) minChildX = childX;
+          if (childX > maxChildX) maxChildX = childX;
+        });
+
+        // Línea horizontal que conecta todos los referidos
+        if (group.children.length > 1) {
+          const horizLine = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+          );
+          horizLine.setAttribute("x1", minChildX);
+          horizLine.setAttribute("y1", midY);
+          horizLine.setAttribute("x2", maxChildX);
+          horizLine.setAttribute("y2", midY);
+          horizLine.setAttribute(
+            "stroke",
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--line-color")
+              .trim()
+          );
+          horizLine.setAttribute("stroke-width", "3");
+          horizLine.setAttribute("stroke-linecap", "round");
+          svg.appendChild(horizLine);
+        }
+
+        // Líneas verticales hacia cada hijo
+        group.children.forEach((child) => {
+          const childX = (child.centerX + translateX) * zoomLevel;
+          const childTopY = (child.topY + translateY) * zoomLevel;
+
+          const childLine = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+          );
+          childLine.setAttribute("x1", childX);
+          childLine.setAttribute("y1", midY);
+          childLine.setAttribute("x2", childX);
+          childLine.setAttribute("y2", childTopY);
+          childLine.setAttribute(
+            "stroke",
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--line-color")
+              .trim()
+          );
+          childLine.setAttribute("stroke-width", "3");
+          childLine.setAttribute("stroke-linecap", "round");
+          svg.appendChild(childLine);
+
+          // Círculo decorativo en cada conexión
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          circle.setAttribute("cx", childX);
+          circle.setAttribute("cy", midY);
+          circle.setAttribute("r", "6");
+          circle.setAttribute(
+            "fill",
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--primary")
+              .trim()
+          );
+          circle.setAttribute(
+            "stroke",
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--bg-card")
+              .trim()
+          );
+          circle.setAttribute("stroke-width", "2");
+          svg.appendChild(circle);
+        });
+
+        // Círculo en el punto de origen (partner)
+        const originCircle = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle"
+        );
+        originCircle.setAttribute("cx", parentX);
+        originCircle.setAttribute("cy", midY);
+        originCircle.setAttribute("r", "6");
+        originCircle.setAttribute(
+          "fill",
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--secondary")
+            .trim()
+        );
+        originCircle.setAttribute(
+          "stroke",
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--bg-card")
+            .trim()
+        );
+        originCircle.setAttribute("stroke-width", "2");
+        svg.appendChild(originCircle);
+      });
+    }
+
+    // ========== BÚSQUEDA ==========
+    function searchNodes() {
+      const searchTerm = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+      nodes.forEach((node) => {
+        const name = node.element.dataset.name;
+        const email = node.element.dataset.email;
+
+        if (searchTerm === "") {
+          node.element.classList.remove("highlight");
+        } else if (name.includes(searchTerm) || email.includes(searchTerm)) {
+          node.element.classList.add("highlight");
+
+          // Centrar en el primer resultado
+          if (
+            nodes.indexOf(node) ===
+            nodes.findIndex(
+              (n) =>
+                n.element.dataset.name.includes(searchTerm) ||
+                n.element.dataset.email.includes(searchTerm)
+            )
+          ) {
+            centerOnNode(node);
+          }
+        } else {
+          node.element.classList.remove("highlight");
+        }
+      });
+    }
+
+    function centerOnNode(node) {
+      const container = document.getElementById("diagramContainer");
+      const centerX = container.clientWidth / 2;
+      const centerY = container.clientHeight / 2;
+
+      translateX = centerX - node.x * zoomLevel - 110 * zoomLevel;
+      translateY = centerY - node.y * zoomLevel - 60 * zoomLevel;
+
+      updateZoom();
+    }
+
+    // ========== CENTRAR DIAGRAMA ==========
+    function centerDiagram() {
+      if (nodes.length === 0) return;
+
+      const container = document.getElementById("diagramContainer");
+      const firstPartner = nodes.find((n) => n.type === "partner");
+
+      if (firstPartner) {
+        const centerX = container.clientWidth / 2;
+        const centerY = 150;
+
+        translateX = centerX - firstPartner.x - 110;
+        translateY = centerY - firstPartner.y;
+
+        updateZoom();
+      }
+    }
+
+    // ========== RESETEAR VISTA ==========
+    function resetView() {
+      zoomLevel = 1;
+      translateX = 0;
+      translateY = 0;
+      updateZoom();
+      centerDiagram();
+    }
+
+    // ========== ACTUALIZAR STATS ==========
+    function updateStats() {
+      const partners = appData.users.filter((u) => u.role === "PARTNER");
+      const totalReferrals = partners.reduce((sum, p) => {
+        return (
+          sum + appData.users.filter((u) => u.referredBy === p.id).length
+        );
+      }, 0);
+      const totalAlumnos = partners.reduce((sum, p) => {
+        const refs = appData.users.filter((u) => u.referredBy === p.id);
+        return sum + refs.filter((u) => u.role === "ALUMNO").length;
+      }, 0);
+
+      document.getElementById("statPartners").textContent = partners.length;
+      document.getElementById("statReferrals").textContent = totalReferrals;
+      document.getElementById("statAlumnos").textContent = totalAlumnos;
+    }
+
+    // ========== INICIALIZACIÓN ==========
+    document.addEventListener("DOMContentLoaded", () => {
+      loadTheme();
+      loadData();
+      setupPanning();
+      generateDiagram();
+
+      // Centrar al cargar
+      setTimeout(() => {
+        centerDiagram();
+      }, 100);
+
+      // Redibujar conexiones al redimensionar
+      window.addEventListener("resize", () => {
+        drawConnections();
+      });
+    });
+  </script>
+</body>
+
+</html>
